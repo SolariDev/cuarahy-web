@@ -18,3 +18,6 @@ node_modules/
 
 # Documentos internos (informes de auditoría, notas de trabajo): nunca públicos
 docs/
+
+# Salidas temporales de Claude (lo útil se pasa a docs/ o al proyecto)
+Claude outputs/

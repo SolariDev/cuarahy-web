@@ -14,6 +14,10 @@ RedirectMatch 404 /\.git
   RewriteEngine On
   RewriteCond %{HTTP_HOST} ^www\.cuarahy\.net$ [NC]
   RewriteRule ^ https://cuarahy.net%{REQUEST_URI} [L,R=301]
+
+  # index.html -> / (una sola dirección para el inicio)
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [L,R=301]
 </IfModule>
 
 <IfModule mod_headers.c>
