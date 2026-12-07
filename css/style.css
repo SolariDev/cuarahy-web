@@ -545,7 +545,7 @@ h3 { font-family: var(--titulo); }
 }
 .estado::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #1E9E5A; }
 
-.producto h3 { margin: 0; font-size: clamp(1.8rem, 3.6vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.producto h2, .producto h3 { margin: 0; max-width: none; font-size: clamp(1.8rem, 3.6vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; text-wrap: wrap; }
 .subtitulo { margin: .3rem 0 1rem; color: var(--birome); font-weight: 700; font-size: 1.08rem; }
 .producto-texto > p { max-width: 50ch; }
 
@@ -597,7 +597,7 @@ h3 { font-family: var(--titulo); }
   --d-linea: #34343B;
   --d-texto: #F4F4F5;
   --d-suave: #A1A1AA;
-  --d-azul: #3B82F6;
+  --d-azul: #2563EB;
   width: min(100%, 300px);
   padding: .55rem .95rem 1.4rem;
   position: relative;
@@ -630,8 +630,8 @@ h3 { font-family: var(--titulo); }
 .demo-hamb i { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; }
 .demo-nombre { text-align: center; font: 700 1.2rem/1.2 var(--texto); letter-spacing: -.02em; }
 .demo-input { display: block; width: 100%; height: 44px; padding: 0 .85rem; border: 1.5px solid var(--d-borde); border-radius: 12px; background: var(--d-sup); color: var(--d-texto); font: 400 1rem var(--texto); outline: 0; }   /* 16px: el iPhone no hace zoom */
-.demo-input::placeholder { color: #71717A; }
-.demo-input:focus { border-color: var(--d-azul); box-shadow: 0 0 0 3px rgba(59, 130, 246, .25); }
+.demo-input::placeholder { color: #A1A1AA; }
+.demo-input:focus { border-color: var(--d-azul); box-shadow: 0 0 0 3px rgba(37, 99, 235, .25); }
 .solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .demo-lista { list-style: none; margin: .35rem 0 0; padding: 0; min-height: 10.4rem; }
 .demo-lista li { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .55rem 0; border-bottom: 1px solid var(--d-sup); }
@@ -700,7 +700,7 @@ h3 { font-family: var(--titulo); }
   flex-direction: column;
 }
 .servicio .num { font: 600 2.6rem/1 var(--mano); color: var(--coral); }
-.servicio h3 { margin: .15rem 0 .4rem; font-size: 1.45rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+.servicio h2, .servicio h3 { margin: .15rem 0 .4rem; max-width: none; font-size: 1.45rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; text-wrap: wrap; }
 .servicio p { margin: 0 0 1rem; color: var(--suave); }
 .servicio .enlace { margin-top: auto; align-self: flex-start; }
 

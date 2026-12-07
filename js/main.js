@@ -36,16 +36,16 @@
     }
   }
 
-  // Un solo WhatsApp a la vista: el flotante se esconde si ya se ve un botón grande
-  var botonesWa = document.querySelectorAll('main a.sello[href^="https://wa.me"]');
-  if (botonesWa.length && 'IntersectionObserver' in window) {
+  // Un solo WhatsApp a la vista: el flotante se esconde si se ve un enlace a WhatsApp en el contenido o el pie
+  var zonasSinFab = document.querySelectorAll('main a[href^="https://wa.me"], footer');
+  if (zonasSinFab.length && 'IntersectionObserver' in window) {
     var vistos = new Set();
     var obsWa = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { vistos.add(e.target); } else { vistos.delete(e.target); } });
       hayBotonWa = vistos.size > 0;
       pedir();
     });
-    botonesWa.forEach(function (b) { obsWa.observe(b); });
+    zonasSinFab.forEach(function (el) { obsWa.observe(el); });
   }
 
   window.addEventListener('scroll', pedir, { passive: true });
