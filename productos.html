@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sistema para almacenes y programa para inmobiliarias | Cuarahy.NET</title>
-  <meta name="description" content="Alma-Zen, la app de ventas para almacenes de barrio, y Rentify, que muestra qué contrato de alquiler está por vencer. En uso en Almacén Ruffo y TreeHouse.">
+  <meta name="description" content="Alma-Zen, la app de ventas, fiado e informes para almacenes de barrio, y Rentify, que muestra qué contrato de alquiler está por vencer. En uso en Almacén Ruffo y TreeHouse.">
   <meta name="theme-color" content="#FBFAF5">
   <link rel="canonical" href="https://cuarahy.net/productos.html">
   <meta property="og:site_name" content="Cuarahy.NET">
@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sistema para almacenes y programa para inmobiliarias | Cuarahy.NET">
-  <meta property="og:description" content="Alma-Zen, la app de ventas para almacenes de barrio, y Rentify, que muestra qué contrato de alquiler está por vencer. En uso en Almacén Ruffo y TreeHouse.">
+  <meta property="og:description" content="Alma-Zen, la app de ventas, fiado e informes para almacenes de barrio, y Rentify, que muestra qué contrato de alquiler está por vencer. En uso en Almacén Ruffo y TreeHouse.">
   <meta property="og:locale" content="es_UY">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -34,7 +34,7 @@
       "name": "Alma-Zen",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web, celular",
-      "description": "App web para el celular, la tablet o la compu que registra productos y ventas de un comercio de barrio. En uso en Almacén Ruffo, Neptunia.",
+      "description": "App web para el celular, la tablet o la compu que registra productos, ventas y fiado de un comercio de barrio, con informes de caja, horas pico y productos más vendidos. En uso en Almacén Ruffo, Neptunia.",
       "creator": {
         "@type": "Organization",
         "name": "Cuarahy.NET",
@@ -122,12 +122,14 @@
             <p>Buscás el producto, ponés el monto y la cuenta la hace sola.</p>
             <dl class="datos">
               <div><dt>Para quién</dt><dd>Almacenes, ferreterías, panaderías y comercios de barrio</dd></div>
-              <div><dt>Qué resuelve</dt><dd>Vender y cobrar sin cuaderno ni calculadora</dd></div>
+              <div><dt>Qué resuelve</dt><dd>Vender, cobrar y ver los números sin cuaderno ni calculadora</dd></div>
               <div><dt>Dónde se usa</dt><dd>En el celular, la tablet o la compu</dd></div>
             </dl>
             <ul class="puntos">
               <li>Vendés por unidad, por peso o por monto: $100 de queso, sin calculadora.</li>
               <li>Encontrás el producto mientras escribís, aunque haya tres parecidos con distinta marca o tamaño.</li>
+              <li>Los más vendidos aparecen solos debajo del buscador, y con las categorías elegís en dos toques, sin escribir.</li>
+              <li>Fiado por cliente: agregás deuda, cobrás y el saldo queda al día.</li>
               <li>Cobrás en caja, en débito o mitad y mitad. Si se recarga la página, la venta no se pierde.</li>
               <li>Cambiás un precio desde el celular y queda al día para todos.</li>
               <li>Cada empleado entra con su usuario, y los cambios de productos los aprobás vos.</li>
@@ -137,31 +139,104 @@
           </div>
 
           <div class="producto-lado">
-          <figure class="vista">
-            <div class="demo-cel">
+          <figure class="vista venta-vista ">
+            <div class="demo-cel pos-cel ">
               <span class="demo-botones" aria-hidden="true"></span>
-              <div class="demo-estado" aria-hidden="true"><span>9:41</span><span class="demo-bat"></span></div>
-              <div class="demo-app" aria-hidden="true"><span class="demo-hamb"><i></i><i></i><i></i></span><span class="demo-nombre">Ana</span><span></span></div>
-              <label class="solo-lectores" for="demo-q">Buscar un producto de ejemplo</label>
-              <input id="demo-q" class="demo-input" type="search" placeholder="Buscar producto..." autocomplete="off" autocapitalize="off" spellcheck="false">
-              <ul class="demo-lista" id="demo-lista">
-                <li><div><strong>Alfajor triple · 70 gr</strong><small>$ 45</small></div><button type="button" class="demo-agregar" data-i="0">+ Agregar</button></li>
-                <li><div><strong>Alfajor de maicena · 6 unidades</strong><small>$ 120</small></div><button type="button" class="demo-agregar" data-i="1">+ Agregar</button></li>
-                <li><div><strong>Arroz · 1 kg</strong><small>$ 62</small></div><button type="button" class="demo-agregar" data-i="2">+ Agregar</button></li>
-              </ul>
-              <p class="demo-seccion">Venta actual</p>
-              <div class="demo-venta" id="demo-venta"><p class="demo-msj">Todavía no agregaste productos.</p></div>
-              <div class="demo-total"><span>Total</span><span id="demo-total">$ 0</span></div>
-              <p class="demo-aviso" id="demo-aviso" role="status"></p>
-              <button type="button" class="demo-cobrar" id="demo-cobrar" disabled>Cobrar</button>
+              <div class="demo-app" aria-hidden="true"><span class="demo-hamb"><i></i><i></i><i></i></span><span class="demo-nombre">Venta actual</span><span></span></div>
+              <div class="pos">
+                <div class="pos-izq">
+                  <label class="solo-lectores" for="pos-q-v">Buscar un producto de ejemplo</label>
+                  <input id="pos-q-v" class="demo-input pos-q" type="search" placeholder="Buscar producto..." autocomplete="off" autocapitalize="off" spellcheck="false">
+                  <div class="pos-chips" role="group" aria-label="Categorías del ejemplo"></div>
+                  <div class="pos-grilla"></div>
+                </div>
+                <div class="pos-der">
+                  <div class="pos-cab"><button type="button" class="pos-varios">+ Varios</button><span class="pos-total">Total <b>$ 0</b></span></div>
+                  <div class="pos-ticket"></div>
+                  <p class="demo-aviso pos-aviso" role="status"></p>
+                  <button type="button" class="demo-cobrar pos-cobrar" disabled>Cobrar</button>
+                  <button type="button" class="pos-cancelar">Cancelar venta</button>
+                </div>
+              </div>
             </div>
-            <figcaption>Probalo: buscá «yer», tocá «+ Agregar» y después «Cobrar». Ejemplo con datos ficticios.</figcaption>
+            <figcaption>Probalo: tocá «Pan flauta» dos veces y «Queso colonia», poné $ 100 y cobrá. Ejemplo con datos ficticios.</figcaption>
           </figure>
             <aside class="caso" aria-label="Caso real">
               <img src="img/ruffo.webp" alt="Logo de Almacén Ruffo" width="480" height="205" loading="lazy">
               <p class="caso-t">En uso en Almacén Ruffo, Neptunia</p>
-              <p>La misma app, con el nombre, el logo y el ícono del almacén. Tienen más de 800 productos cargados y registran las ventas a fiado, con el saldo de cada cliente.</p>
+              <p>La misma app, con el nombre, el logo y el ícono del almacén. Tienen más de 800 productos cargados, ordenados en 13 categorías, y registran las ventas a fiado con el saldo de cada cliente.</p>
             </aside>
+          </div>
+
+          <figure class="vista venta-vista producto-demo">
+            <div class="demo-cel pos-cel pos-h">
+              <span class="demo-botones" aria-hidden="true"></span>
+              <div class="demo-app" aria-hidden="true"><span class="demo-hamb"><i></i><i></i><i></i></span><span class="demo-nombre">Venta actual</span><span></span></div>
+              <div class="pos">
+                <div class="pos-izq">
+                  <label class="solo-lectores" for="pos-q-h">Buscar un producto de ejemplo</label>
+                  <input id="pos-q-h" class="demo-input pos-q" type="search" placeholder="Buscar producto..." autocomplete="off" autocapitalize="off" spellcheck="false">
+                  <div class="pos-chips" role="group" aria-label="Categorías del ejemplo"></div>
+                  <div class="pos-grilla"></div>
+                </div>
+                <div class="pos-der">
+                  <div class="pos-cab"><button type="button" class="pos-varios">+ Varios</button><span class="pos-total">Total <b>$ 0</b></span></div>
+                  <div class="pos-ticket"></div>
+                  <p class="demo-aviso pos-aviso" role="status"></p>
+                  <button type="button" class="demo-cobrar pos-cobrar" disabled>Cobrar</button>
+                  <button type="button" class="pos-cancelar">Cancelar venta</button>
+                </div>
+              </div>
+            </div>
+            <figcaption>Acostado, en dos columnas: buscá algo que no esté, como «fósforos», y registralo. Ejemplo con datos ficticios.</figcaption>
+          </figure>
+
+          <div class="producto-extra" id="informes">
+            <div class="producto-texto">
+              <h3>Informes</h3>
+              <p class="subtitulo">Los números de tu comercio, de un vistazo</p>
+              <p class="gancho">¿A qué hora entra más gente? ¿Qué producto no te puede faltar?</p>
+              <p>Con cada venta registrada, Alma-Zen arma los gráficos sola. Un gráfico, una idea, y abajo lo mismo en palabras.</p>
+              <ul class="puntos">
+                <li>Cuánta plata entró cada día, en caja y en débito, con los cobros de deudas incluidos.</li>
+                <li>Las horas pico, para saber cuándo hace falta una mano más.</li>
+                <li>Los productos que más plata dejan, para que nunca falten.</li>
+                <li>Cuánto registró cada empleado.</li>
+                <li>De hoy, de los últimos 7 días, de este mes o del anterior.</li>
+                <li>Los informes los ve solo el dueño.</li>
+              </ul>
+            </div>
+
+            <div class="producto-lado">
+              <figure class="vista inf-vista">
+                <div class="demo-cel inf-cel">
+                  <span class="demo-botones" aria-hidden="true"></span>
+                  <div class="demo-estado" aria-hidden="true"><span>9:41</span><span class="demo-bat"></span></div>
+                  <div class="demo-app" aria-hidden="true"><span class="demo-hamb"><i></i><i></i><i></i></span><span class="demo-nombre">Informes</span><span></span></div>
+                  <div class="inf-chips" role="group" aria-label="Período del ejemplo">
+                    <button type="button" class="inf-chip" data-p="hoy" aria-pressed="false">Hoy</button>
+                    <button type="button" class="inf-chip" data-p="sem" aria-pressed="true">7 días</button>
+                    <button type="button" class="inf-chip" data-p="mes" aria-pressed="false">Este mes</button>
+                  </div>
+                  <div class="inf-numeros">
+                    <div><small>Entró en caja y débito</small><b id="inf-entro">$ 0</b></div>
+                    <div><small>Venta promedio</small><b id="inf-prom">$ 0</b></div>
+                  </div>
+                  <div class="inf-chips inf-tabs" role="group" aria-label="Gráfico del ejemplo">
+                    <button type="button" class="inf-chip" data-g="caja" aria-pressed="true">Caja y débito</button>
+                    <button type="button" class="inf-chip" data-g="horas" aria-pressed="false">Horas pico</button>
+                    <button type="button" class="inf-chip" data-g="prod" aria-pressed="false">Más vendidos</button>
+                  </div>
+                  <div class="inf-card">
+                    <p class="inf-tit" id="inf-tit">Caja y débito</p>
+                    <p class="inf-sub" id="inf-sub"></p>
+                    <div class="inf-graf" id="inf-graf"></div>
+                    <p class="inf-dice" id="inf-dice" aria-live="polite"></p>
+                  </div>
+                </div>
+                <figcaption>Probalo: cambiá el período y el gráfico. Ejemplo con datos ficticios.</figcaption>
+              </figure>
+            </div>
           </div>
         </article>
 
