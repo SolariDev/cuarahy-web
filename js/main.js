@@ -610,4 +610,87 @@
       pintarInforme();
     }
   }
+
+  /* ---------- Clientes de ejemplo (datos ficticios): agregar deuda y cobrar ---------- */
+
+  var cliLista = document.getElementById('cli-lista');
+  if (cliLista) {
+    var clientes = [['Arasy Tanaka', 860], ['Familia Estuardo', 2350], ['Osam', 420], ['Walabi Rodríguez', 0]];
+    var hoja = document.getElementById('cli-hoja');
+    var hojaTit = document.getElementById('cli-hoja-tit');
+    var cliSaldo = document.getElementById('cli-saldo');
+    var cliMonto = document.getElementById('cli-monto');
+    var cliPasa = document.getElementById('cli-pasa');
+    var cliOk = document.getElementById('cli-ok');
+    var cliAviso = document.getElementById('cli-aviso');
+    var cliCambiar = document.getElementById('cli-cambiar');
+    var elegido = -1, modo = 'deuda', relojCli = null;
+
+    function saldo(n) { return n > 0 ? 'Debe ' + pesos(n) : 'Al día'; }
+    function pintarClientes() {
+      cliLista.textContent = '';
+      clientes.forEach(function (c, i) {
+        var li = nuevo('li');
+        var b = nuevo('button');
+        b.type = 'button';
+        b.setAttribute('data-i', i);
+        b.appendChild(nuevo('span', null, c[0]));
+        b.appendChild(nuevo('small', c[1] > 0 ? 'debe' : 'al-dia', saldo(c[1])));
+        li.appendChild(b);
+        cliLista.appendChild(li);
+      });
+    }
+    // «Su deuda pasa a» y el botón, mientras se escribe el monto. Nunca puede quedar saldo a favor.
+    function revisar() {
+      cliMonto.value = cliMonto.value.replace(/\D/g, '');
+      var m = parseInt(cliMonto.value, 10) || 0, debe = clientes[elegido][1];
+      var pasa = modo === 'deuda' ? debe + m : debe - m;
+      cliPasa.textContent = !m ? '—' : pasa < 0 ? 'Máximo ' + pesos(debe) : pasa === 0 ? 'Al día' : pesos(pasa);
+      cliOk.disabled = !m || pasa < 0;
+    }
+    // Agregar deuda va primero; si el cliente debe, «Cobrarle ›» pasa a cobrar
+    function pintarHoja() {
+      var c = clientes[elegido];
+      hojaTit.textContent = (modo === 'deuda' ? 'Agregar deuda a ' : 'Cobrarle a ') + c[0];
+      cliSaldo.textContent = c[1] > 0 ? pesos(c[1]) : 'Al día';
+      cliMonto.setAttribute('aria-label', modo === 'deuda' ? 'Monto de la deuda' : 'Monto que paga');
+      cliOk.textContent = modo === 'deuda' ? 'Agregar' : 'Cobrar';
+      cliCambiar.textContent = modo === 'deuda' ? 'Cobrarle ›' : '‹ Agregar deuda';
+      cliCambiar.parentNode.hidden = c[1] === 0;
+      cliMonto.value = '';
+      revisar();
+      cliMonto.focus({ preventScroll: true });
+    }
+    function abrir(i) {
+      elegido = i;
+      modo = 'deuda';
+      hoja.hidden = false;
+      pintarHoja();
+    }
+    function cerrar() { hoja.hidden = true; elegido = -1; }
+    function avisarCli(t) {
+      cliAviso.textContent = t;
+      clearTimeout(relojCli);
+      relojCli = setTimeout(function () { cliAviso.textContent = ''; }, 10000);
+    }
+
+    cliLista.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) { abrir(parseInt(b.getAttribute('data-i'), 10)); }
+    });
+    cliMonto.addEventListener('input', revisar);
+    cliCambiar.addEventListener('click', function () { modo = modo === 'deuda' ? 'cobro' : 'deuda'; pintarHoja(); });
+    cliMonto.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !cliOk.disabled) { cliOk.click(); } });
+    hoja.addEventListener('keydown', function (e) { if (e.key === 'Escape') { cerrar(); } });
+    document.getElementById('cli-no').addEventListener('click', cerrar);
+    cliOk.addEventListener('click', function () {
+      var c = clientes[elegido];
+      var m = parseInt(cliMonto.value, 10) || 0;
+      c[1] += modo === 'deuda' ? m : -m;
+      cerrar();
+      pintarClientes();
+      avisarCli(c[1] > 0 ? 'Ahora debe ' + pesos(c[1]) + '.' : c[0] + ' quedó al día.');
+    });
+    pintarClientes();
+  }
 })();
